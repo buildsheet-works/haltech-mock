@@ -1,0 +1,50 @@
+{
+  "name": "Simple Demo",
+  "description": "A simple scenario demonstrating basic features",
+  "stages": [
+    {
+      "name": "Idle",
+      "duration": 10.0,
+      "channels": {
+        "RPM": 850,
+        "Coolant Temperature": {"value": 358.15},
+        "Oil Pressure": {"value": 320},
+        "Throttle Position": {"value": 0}
+      }
+    },
+    {
+      "name": "Accelerate",
+      "duration": 5.0,
+      "channels": {
+        "Coolant Temperature": {"value": 358.15}
+      },
+      "transitions": {
+        "RPM": {"from": 850, "to": 6000, "curve": "ease_in"},
+        "Throttle Position": {"from": 0, "to": 100, "curve": "linear"},
+        "Oil Pressure": {"from": 320, "to": 450, "curve": "linear"}
+      }
+    },
+    {
+      "name": "Hold",
+      "duration": 5.0,
+      "channels": {
+        "RPM": {"range": [5800, 6200], "variation": "noise"},
+        "Throttle Position": {"value": 100},
+        "Coolant Temperature": {"value": 360.15},
+        "Oil Pressure": {"range": [420, 480], "variation": "noise"}
+      }
+    },
+    {
+      "name": "Decelerate",
+      "duration": 3.0,
+      "channels": {
+        "Coolant Temperature": {"value": 360.15}
+      },
+      "transitions": {
+        "RPM": {"from": 6000, "to": 850, "curve": "ease_out"},
+        "Throttle Position": {"from": 100, "to": 0, "curve": "ease_out"},
+        "Oil Pressure": {"from": 450, "to": 320, "curve": "linear"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "name": "Dashboard Test Scenario",
+  "description": "Cycles through various conditions to test dashboard displays and warning indicators",
+  "loop": true,
+  "stages": [
+    {
+      "name": "Normal Idle",
+      "duration": 10.0,
+      "channels": {
+        "RPM": {"range": [800, 900], "variation": "sine", "period": 2.0},
+        "Coolant Temperature": {"value": 358.15},
+        "Oil Temperature": {"value": 363.15},
+        "Oil Pressure": {"range": [300, 350], "variation": "noise"},
+        "Battery Voltage": {"range": [14.0, 14.3], "variation": "noise"},
+        "Throttle Position": {"value": 0},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Wideband Lambda 1": {"range": [0.98, 1.02], "variation": "sine", "period": 3.0},
+        "Check Engine Light": {"value": 0},
+        "Oil Pressure Light": {"value": 0},
+        "Battery Light": {"value": 0},
+        "Thermo Fan 1": {"value": 0},
+        "Generic Sensor 1": {"value": 0},
+        "Generic Sensor 2": {"value": 50}
+      }
+    },
+    {
+      "name": "Rev Up",
+      "duration": 5.0,
+      "channels": {
+        "Coolant Temperature": {"value": 358.15},
+        "Oil Temperature": {"value": 363.15},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 0},
+        "Oil Pressure Light": {"value": 0}
+      },
+      "transitions": {
+        "RPM": {"from": 850, "to": 5000, "curve": "ease_in"},
+        "Throttle Position": {"from": 0, "to": 80, "curve": "ease_out"},
+        "Oil Pressure": {"from": 320, "to": 450, "curve": "linear"},
+        "Wideband Lambda 1": {"from": 1.0, "to": 0.85, "curve": "ease_in"}
+      }
+    },
+    {
+      "name": "High RPM Hold",
+      "duration": 5.0,
+      "channels": {
+        "RPM": {"range": [4800, 5200], "variation": "noise"},
+        "Throttle Position": {"value": 80},
+        "Coolant Temperature": {"value": 360.15},
+        "Oil Temperature": {"value": 368.15},
+        "Oil Pressure": {"range": [420, 480], "variation": "noise"},
+        "Wideband Lambda 1": {"range": [0.82, 0.88], "variation": "noise"},
+        "Injector Duty Cycle Primary": {"range": [55, 65], "variation": "noise"},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 0}
+      }
+    },
+    {
+      "name": "Rev Down",
+      "duration": 3.0,
+      "channels": {
+        "Coolant Temperature": {"value": 360.15},
+        "Oil Temperature": {"value": 368.15},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0}
+      },
+      "transitions": {
+        "RPM": {"from": 5000, "to": 850, "curve": "ease_out"},
+        "Throttle Position": {"from": 80, "to": 0, "curve": "linear"},
+        "Oil Pressure": {"from": 450, "to": 320, "curve": "ease_out"},
+        "Wideband Lambda 1": {"from": 0.85, "to": 1.0, "curve": "ease_out"}
+      }
+    },
+    {
+      "name": "Temperature Rise",
+      "duration": 10.0,
+      "channels": {
+        "RPM": {"range": [850, 920], "variation": "sine", "period": 2.0},
+        "Throttle Position": {"value": 0},
+        "Oil Pressure": {"range": [280, 320], "variation": "noise"},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 0},
+        "Thermo Fan 1": {"value": 1}
+      },
+      "transitions": {
+        "Coolant Temperature": {"from": 360.15, "to": 378.15, "curve": "linear"},
+        "Oil Temperature": {"from": 368.15, "to": 383.15, "curve": "linear"}
+      }
+    },
+    {
+      "name": "Overheat Warning",
+      "duration": 5.0,
+      "channels": {
+        "RPM": {"range": [850, 950], "variation": "noise"},
+        "Coolant Temperature": {"range": [378.15, 388.15], "variation": "random_walk"},
+        "Oil Temperature": {"value": 388.15},
+        "Oil Pressure": {"range": [250, 300], "variation": "noise"},
+        "Throttle Position": {"value": 0},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 1},
+        "Thermo Fan 1": {"value": 1},
+        "Thermo Fan 2": {"value": 1}
+      }
+    },
+    {
+      "name": "Cool Down",
+      "duration": 8.0,
+      "channels": {
+        "RPM": {"range": [800, 880], "variation": "sine", "period": 2.5},
+        "Oil Pressure": {"range": [300, 340], "variation": "noise"},
+        "Throttle Position": {"value": 0},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 0},
+        "Thermo Fan 1": {"value": 1},
+        "Thermo Fan 2": {"value": 0}
+      },
+      "transitions": {
+        "Coolant Temperature": {"from": 383.15, "to": 358.15, "curve": "ease_out"},
+        "Oil Temperature": {"from": 388.15, "to": 363.15, "curve": "ease_out"}
+      }
+    },
+    {
+      "name": "Generic Sensors Demo",
+      "duration": 10.0,
+      "channels": {
+        "RPM": {"range": [850, 900], "variation": "sine", "period": 2.0},
+        "Coolant Temperature": {"value": 358.15},
+        "Oil Temperature": {"value": 363.15},
+        "Oil Pressure": {"range": [320, 360], "variation": "noise"},
+        "Throttle Position": {"value": 0},
+        "Gear": {"value": 0},
+        "Vehicle Speed": {"value": 0},
+        "Check Engine Light": {"value": 0},
+        "Thermo Fan 1": {"value": 0},
+        "Generic Sensor 1": {"range": [0, 100], "variation": "sine", "period": 2.0},
+        "Generic Sensor 2": {"range": [20, 80], "variation": "sine", "period": 3.0},
+        "Generic Sensor 3": {"range": [40, 60], "variation": "random_walk"},
+        "Generic Sensor 4": {"range": [0, 100], "variation": "noise"}
+      }
+    }
+  ]
+}

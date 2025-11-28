@@ -1,0 +1,49 @@
+{
+  "name": "PD16 Cooling Fan Demo",
+  "description": "Simulates temperature-based cooling fan control with smooth transitions",
+  "loop": false,
+  "stages": [
+    {
+      "name": "Engine Warmup - Fan Off",
+      "duration": 10.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 0}
+      ]
+    },
+    {
+      "name": "Normal Temp - Fan 30%",
+      "duration": 15.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 30, "from_duty": 0}
+      ]
+    },
+    {
+      "name": "High Temp - Fan 80%",
+      "duration": 15.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 80, "from_duty": 30}
+      ]
+    },
+    {
+      "name": "Very High Temp - Fan 100%",
+      "duration": 10.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 100, "from_duty": 80}
+      ]
+    },
+    {
+      "name": "Cooldown - Fan Reducing",
+      "duration": 15.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 30, "from_duty": 100}
+      ]
+    },
+    {
+      "name": "Engine Off - Fan Off",
+      "duration": 10.0,
+      "outputs": [
+        {"output_type": "OUTPUT_25A", "index": 0, "duty_cycle": 0, "from_duty": 30}
+      ]
+    }
+  ]
+}

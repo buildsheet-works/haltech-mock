@@ -1,0 +1,70 @@
+{
+  "name": "PD16 Lights Demo",
+  "description": "Demonstrates lighting outputs: parking lights, low beam, high beam, and turn signals",
+  "loop": false,
+  "stages": [
+    {
+      "name": "All Off",
+      "duration": 2.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 0, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 1, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 2, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 3, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 4, "duty_cycle": 0}
+      ]
+    },
+    {
+      "name": "Parking Lights",
+      "duration": 5.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 0, "duty_cycle": 30, "from_duty": 0}
+      ]
+    },
+    {
+      "name": "Low Beam",
+      "duration": 5.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 0, "duty_cycle": 30},
+        {"output_type": "OUTPUT_8A", "index": 1, "duty_cycle": 100}
+      ]
+    },
+    {
+      "name": "High Beam",
+      "duration": 5.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 0, "duty_cycle": 30},
+        {"output_type": "OUTPUT_8A", "index": 1, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 2, "duty_cycle": 100}
+      ]
+    },
+    {
+      "name": "Left Turn",
+      "duration": 5.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 2, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 3, "duty_cycle": 100},
+        {"output_type": "OUTPUT_8A", "index": 4, "duty_cycle": 0}
+      ]
+    },
+    {
+      "name": "Right Turn",
+      "duration": 5.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 3, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 4, "duty_cycle": 100}
+      ]
+    },
+    {
+      "name": "All Off",
+      "duration": 2.0,
+      "outputs": [
+        {"output_type": "OUTPUT_8A", "index": 0, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 1, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 2, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 3, "duty_cycle": 0},
+        {"output_type": "OUTPUT_8A", "index": 4, "duty_cycle": 0}
+      ]
+    }
+  ]
+}
