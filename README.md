@@ -4,6 +4,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/YeeP79/haltech-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/YeeP79/haltech-mock/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/YeeP79/haltech-mock/graph/badge.svg)](https://codecov.io/gh/YeeP79/haltech-mock)
 
 A Python library and CLI tool for simulating Haltech ECU CAN bus data. Perfect for developing and testing dashboards, data loggers, and other automotive tools that interface with Haltech engine management systems—without requiring a running engine.
 

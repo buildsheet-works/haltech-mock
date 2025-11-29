@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
+from typer.testing import CliRunner
 
 if TYPE_CHECKING:
+    from haltech_mock.interfaces.stdout import CaptureInterface as CaptureInterfaceType
     from haltech_mock.models.protocol import ProtocolDefinition
 
 
@@ -33,3 +35,17 @@ def protocol(protocol_json_path: Path) -> ProtocolDefinition:
     from haltech_mock.protocol import load_protocol
 
     return load_protocol(protocol_json_path)
+
+
+@pytest.fixture
+def cli_runner() -> CliRunner:
+    """Typer CLI test runner for testing commands."""
+    return CliRunner()
+
+
+@pytest.fixture
+def capture_interface() -> CaptureInterfaceType:
+    """CAN interface that records all frames for verification."""
+    from haltech_mock.interfaces.stdout import CaptureInterface
+
+    return CaptureInterface()

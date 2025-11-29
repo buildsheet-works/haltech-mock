@@ -141,3 +141,77 @@ class NullInterface:
     def frame_count(self) -> int:
         """Get the number of frames sent."""
         return self._frame_count
+
+
+class CaptureInterface:
+    """CAN interface that records all frames for testing verification.
+
+    Records arbitration ID and data for each frame sent, allowing tests
+    to verify correct frame content without I/O overhead.
+
+    Attributes:
+        frame_count: Number of frames captured.
+        frames: List of (arbitration_id, data) tuples.
+
+    Example:
+        >>> interface = CaptureInterface()
+        >>> interface.send(0x360, b'\\x0d\\xac\\x00\\x00')
+        >>> interface.frames
+        [(0x360, b'\\x0d\\xac\\x00\\x00')]
+        >>> interface.get_frames_by_id(0x360)
+        [b'\\x0d\\xac\\x00\\x00']
+    """
+
+    def __init__(self) -> None:
+        """Initialize capture interface."""
+        self._frames: list[tuple[int, bytes]] = []
+        self._is_open = True
+
+    def send(self, arbitration_id: int, data: bytes) -> None:
+        """Capture a CAN frame.
+
+        Args:
+            arbitration_id: CAN arbitration ID
+            data: Frame data (up to 8 bytes)
+
+        Raises:
+            RuntimeError: If interface is closed.
+        """
+        if not self._is_open:
+            msg = "Interface is closed"
+            raise RuntimeError(msg)
+        self._frames.append((arbitration_id, data))
+
+    def close(self) -> None:
+        """Close the interface."""
+        self._is_open = False
+
+    @property
+    def is_open(self) -> bool:
+        """Check if the interface is open."""
+        return self._is_open
+
+    @property
+    def frame_count(self) -> int:
+        """Get the number of frames captured."""
+        return len(self._frames)
+
+    @property
+    def frames(self) -> list[tuple[int, bytes]]:
+        """Get a copy of all captured frames."""
+        return self._frames.copy()
+
+    def get_frames_by_id(self, can_id: int) -> list[bytes]:
+        """Get frame data for a specific CAN ID.
+
+        Args:
+            can_id: The CAN arbitration ID to filter by.
+
+        Returns:
+            List of frame data bytes matching the CAN ID.
+        """
+        return [data for (id_, data) in self._frames if id_ == can_id]
+
+    def clear(self) -> None:
+        """Clear all captured frames."""
+        self._frames.clear()

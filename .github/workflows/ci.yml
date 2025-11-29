@@ -68,11 +68,15 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v --cov=src/haltech_mock --cov-report=xml
 
-      - name: Upload coverage
+      - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
+        if: matrix.python-version == '3.11'
         with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: false
+          flags: unittests
+          name: codecov-haltech-mock
 
   build:
     runs-on: ubuntu-latest
