@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "haltech-mock"
-version = "0.1.0"
+version = "0.1.1"
 description = "A Python library and CLI tool for simulating Haltech ECU CAN bus data"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [
-    { name = "Ryan Hartman", email = "ryan.hartman1@gmail.com" }
+    { name = "Ryan Hartman", email = "YeeP79@users.noreply.github.com" }
 ]
 keywords = ["haltech", "can", "ecu", "simulator", "automotive"]
 classifiers = [
