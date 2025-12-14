@@ -1,10 +1,13 @@
-# haltech-mock
+# devdash-haltech-mock
 
-[![PyPI version](https://badge.fury.io/py/haltech-mock.svg)](https://badge.fury.io/py/haltech-mock)
+[![PyPI version](https://badge.fury.io/py/devdash-haltech-mock.svg)](https://badge.fury.io/py/devdash-haltech-mock)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/YeeP79/haltech-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/YeeP79/haltech-mock/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/YeeP79/haltech-mock/graph/badge.svg)](https://codecov.io/gh/YeeP79/haltech-mock)
+[![CI](https://github.com/devdash-project/haltech-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/devdash-project/haltech-mock/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/devdash-project/haltech-mock/graph/badge.svg)](https://codecov.io/gh/devdash-project/haltech-mock)
+
+> **Note**: This package was renamed from `haltech-mock` to `devdash-haltech-mock` in v0.2.0.
+> The CLI command `haltech-mock` still works for backwards compatibility.
 
 A Python library and CLI tool for simulating Haltech ECU CAN bus data. Perfect for developing and testing dashboards, data loggers, and other automotive tools that interface with Haltech engine management systems—without requiring a running engine.
 
@@ -23,13 +26,13 @@ A Python library and CLI tool for simulating Haltech ECU CAN bus data. Perfect f
 ## Installation
 
 ```bash
-pip install haltech-mock
+pip install devdash-haltech-mock
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/YeeP79/haltech-mock.git
+git clone https://github.com/devdash-project/haltech-mock.git
 cd haltech-mock
 pip install -e ".[dev]"
 ```
@@ -647,7 +650,7 @@ Connect directly to `vcan0`, `can0`, or any SocketCAN interface on Linux.
 
 ```bash
 # Clone and install
-git clone https://github.com/YeeP79/haltech-mock.git
+git clone https://github.com/devdash-project/haltech-mock.git
 cd haltech-mock
 python -m venv .venv
 source .venv/bin/activate

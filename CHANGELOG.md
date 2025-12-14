@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2025-12-14
+
+### Changed
+
+- **Package renamed** from `haltech-mock` to `devdash-haltech-mock`
+- **Repository migrated** to [devdash-project](https://github.com/devdash-project) organization
+- Both `haltech-mock` and `devdash-haltech-mock` CLI commands are available for backwards compatibility
+
+### Migration
+
+If upgrading from v0.1.x:
+```bash
+pip uninstall haltech-mock
+pip install devdash-haltech-mock
+```
+
+The `haltech-mock` command continues to work unchanged.
+
+## [0.1.1] - 2025-11-28
+
+### Fixed
+
+- Minor bug fixes and improvements
+
 ## [0.1.0] - 2025-11-28
 
 ### Added
@@ -84,5 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Google-style docstrings throughout
   - Rich terminal output
 
-[Unreleased]: https://github.com/YeeP79/haltech-mock/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/YeeP79/haltech-mock/releases/tag/v0.1.0
+[Unreleased]: https://github.com/devdash-project/haltech-mock/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.2.0
+[0.1.1]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.1.1
+[0.1.0]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.1.0

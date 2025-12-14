@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "haltech-mock"
-version = "0.1.1"
+name = "devdash-haltech-mock"
+version = "0.2.0"
 description = "A Python library and CLI tool for simulating Haltech ECU CAN bus data"
 readme = "README.md"
 license = "MIT"
@@ -46,12 +46,13 @@ dev = [
 
 [project.scripts]
 haltech-mock = "haltech_mock.cli:cli"
+devdash-haltech-mock = "haltech_mock.cli:cli"
 
 [project.urls]
-Homepage = "https://github.com/YeeP79/haltech-mock"
-Repository = "https://github.com/YeeP79/haltech-mock"
-Issues = "https://github.com/YeeP79/haltech-mock/issues"
-Changelog = "https://github.com/YeeP79/haltech-mock/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/devdash-project/haltech-mock"
+Repository = "https://github.com/devdash-project/haltech-mock"
+Issues = "https://github.com/devdash-project/haltech-mock/issues"
+Changelog = "https://github.com/devdash-project/haltech-mock/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/haltech_mock"]
