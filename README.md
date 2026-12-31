@@ -3,8 +3,8 @@
 [![PyPI version](https://badge.fury.io/py/devdash-haltech-mock.svg)](https://badge.fury.io/py/devdash-haltech-mock)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/devdash-project/haltech-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/devdash-project/haltech-mock/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/devdash-project/haltech-mock/graph/badge.svg)](https://codecov.io/gh/devdash-project/haltech-mock)
+[![CI](https://github.com/buildsheet-works/haltech-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/buildsheet-works/haltech-mock/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/buildsheet-works/haltech-mock/graph/badge.svg)](https://codecov.io/gh/buildsheet-works/haltech-mock)
 
 > **Note**: This package was renamed from `haltech-mock` to `devdash-haltech-mock` in v0.2.0.
 > The CLI command `haltech-mock` still works for backwards compatibility.
@@ -32,7 +32,7 @@ pip install devdash-haltech-mock
 ### From Source
 
 ```bash
-git clone https://github.com/devdash-project/haltech-mock.git
+git clone https://github.com/buildsheet-works/haltech-mock.git
 cd haltech-mock
 pip install -e ".[dev]"
 ```
@@ -650,7 +650,7 @@ Connect directly to `vcan0`, `can0`, or any SocketCAN interface on Linux.
 
 ```bash
 # Clone and install
-git clone https://github.com/devdash-project/haltech-mock.git
+git clone https://github.com/buildsheet-works/haltech-mock.git
 cd haltech-mock
 python -m venv .venv
 source .venv/bin/activate

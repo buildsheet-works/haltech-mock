@@ -13,7 +13,7 @@ Thank you for your interest in contributing to haltech-mock! This document provi
 
 ```bash
 # Clone the repository
-git clone https://github.com/YeeP79/haltech-mock.git
+git clone https://github.com/buildsheet-works/haltech-mock.git
 cd haltech-mock
 
 # Create and activate virtual environment
