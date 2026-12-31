@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Repository moved** to the [buildsheet-works](https://github.com/buildsheet-works) organization
 
+### Fixed
+
+- `run` no longer needs an existing asyncio event loop, which Python 3.14 stops creating by itself
+
 ## [0.2.0] - 2025-12-14
 
 ### Changed
