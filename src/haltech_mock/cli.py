@@ -21,6 +21,7 @@ Example:
 from __future__ import annotations
 
 import asyncio
+import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated
 
@@ -721,7 +722,7 @@ def _run_physics_loop(
         while duration is None or elapsed < duration:
             physics.update(dt)
             sim.send_all_frames()
-            asyncio.get_event_loop().run_until_complete(asyncio.sleep(dt))
+            time.sleep(dt)
             elapsed += dt
     except KeyboardInterrupt:
         console.print("\n[yellow]Stopped by user.[/yellow]")
@@ -740,7 +741,7 @@ def _run_manual_loop(sim: HaltechSimulator, duration: float | None) -> None:
     try:
         while duration is None or elapsed < duration:
             sim.send_all_frames()
-            asyncio.get_event_loop().run_until_complete(asyncio.sleep(dt))
+            time.sleep(dt)
             elapsed += dt
     except KeyboardInterrupt:
         console.print("\n[yellow]Stopped by user.[/yellow]")

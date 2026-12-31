@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Repository moved** to the [buildsheet-works](https://github.com/buildsheet-works) organization
+
+### Fixed
+
+- `run` no longer needs an existing asyncio event loop, which Python 3.14 stops creating by itself
+
 ## [0.2.0] - 2025-12-14
 
 ### Changed
@@ -108,7 +116,7 @@ The `haltech-mock` command continues to work unchanged.
   - Google-style docstrings throughout
   - Rich terminal output
 
-[Unreleased]: https://github.com/devdash-project/haltech-mock/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.2.0
-[0.1.1]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.1.1
-[0.1.0]: https://github.com/devdash-project/haltech-mock/releases/tag/v0.1.0
+[Unreleased]: https://github.com/buildsheet-works/haltech-mock/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/buildsheet-works/haltech-mock/releases/tag/v0.2.0
+[0.1.1]: https://github.com/buildsheet-works/haltech-mock/releases/tag/v0.1.1
+[0.1.0]: https://github.com/buildsheet-works/haltech-mock/releases/tag/v0.1.0
